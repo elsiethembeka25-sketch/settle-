@@ -1,0 +1,17 @@
+
+{
+  "name": "Settle",
+  "short_name": "Settle",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0a7a42",
+  "icons": [
+    {
+      "src": "IMG-20261226-WA7386.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
