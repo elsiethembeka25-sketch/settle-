@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settle</title>
+<style>
+body{font-family:Arial;margin:16px;background:#f6f6f6}
+h1{color:#0a7a42} input,button{padding:12px;margin:4px 0;width:100%;box-sizing:border-box;font-size:16px}
+button{background:#0a7a42;color:white;border:0;border-radius:8px}
+.card{background:white;padding:12px;margin:10px 0;border-radius:10px}
+.small{width:auto;padding:8px 12px}
+</style>
+</head>
+<body>
+<h1>Settle</h1>
+<p>Stock and deni book</p>
+
+<div class="card">
+<h2>Add Stock</h2>
+<input id="pname" placeholder="Product e.g. Unga 2kg">
+<input id="pqty" type="number" placeholder="Quantity">
+<input id="pprice" type="number" placeholder="Price KSh">
+<button onclick="addProduct()">Add Product</button>
+<div id="products"></div>
+</div>
+
+<div class="card">
+<h2>Add Deni</h2>
+<input id="dname" placeholder="Customer name">
+<input id="damount" type="number" placeholder="Amount KSh">
+<button onclick="addDeni()">Add Deni</button>
+<div id="denis"></div>
+</div>
+
+<script>
+let products=JSON.parse(localStorage.getItem('products')||'[]');
+let denis=JSON.parse(localStorage.getItem('denis')||'[]');
+function save(){localStorage.setItem('products',JSON.stringify(products));localStorage.setItem('denis',JSON.stringify(denis));show();}
+function addProduct(){products.push({name:pname.value,qty:+pqty.value,price:+pprice.value});pname.value=pqty.value=pprice.value='';save();}
+function sell(i){if(products[i].qty>0)products[i].qty--;save();}
+function addDeni(){denis.push({name:dname.value,amount:+damount.value});dname.value=damount.value='';save();}
+function paid(i){denis.splice(i,1);save();}
+function show(){
+productsEl=document.getElementById('products');
+productsEl.innerHTML=products.map((p,i)=>`<p><b>${p.name}</b> - ${p.qty} left - KSh ${p.price} <button class="small" onclick="sell(${i})">Sell 1</button></p>`).join('');
+document.getElementById('denis').innerHTML=denis.map((d,i)=>`<p><b>${d.name}</b> owes KSh ${d.amount} <button class="small" onclick="paid(${i})">Paid</button></p>`).join('');
+}
+show();
+</script>
+</body>
+</html>
