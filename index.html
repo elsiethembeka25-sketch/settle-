@@ -1,10 +1,12 @@
 
 <!DOCTYPE html>
-<html>
+<html>a
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Settle</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a7a42">
 <style>
 body{font-family:Arial;margin:16px;background:#f6f6f6}
 h1{color:#0a7a42} input,button{padding:12px;margin:4px 0;width:100%;box-sizing:border-box;font-size:16px}
@@ -48,6 +50,7 @@ productsEl.innerHTML=products.map((p,i)=>`<p><b>${p.name}</b> - ${p.qty} left - 
 document.getElementById('denis').innerHTML=denis.map((d,i)=>`<p><b>${d.name}</b> owes KSh ${d.amount} <button class="small" onclick="paid(${i})">Paid</button></p>`).join('');
 }
 show();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}
 </script>
 </body>
 </html>
